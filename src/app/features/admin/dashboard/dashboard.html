@@ -1,0 +1,54 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1>Admin Portal - Bocholter IT</h1>
+            <p class="text-muted">System Monitoring & Product Management</p>
+        </div>
+    </div>
+
+    <!-- System Status Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4" *ngFor="let sys of systemStatus">
+            <div class="card border-{{sys.color}} mb-3">
+                <div class="card-header bg-{{sys.color}} text-white">{{ sys.name }}</div>
+                <div class="card-body text-{{sys.color}}">
+                    <h5 class="card-title"><i class="bi bi-activity"></i> {{ sys.status }}</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Management Table -->
+    <div class="card">
+        <div class="card-header">
+            Product Inventory
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let product of products$ | async">
+                            <td>{{ product.id }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.category }}</td>
+                            <td>{{ product.price | currency:'EUR' }}</td>
+                            <td>
+                                <span *ngIf="product.isOffer" class="badge bg-danger">Offer</span>
+                                <span *ngIf="!product.isOffer" class="badge bg-secondary">Standard</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

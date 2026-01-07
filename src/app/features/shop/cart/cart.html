@@ -1,0 +1,46 @@
+<div class="container">
+    <h2>Shopping Cart</h2>
+    <div *ngIf="(items$ | async)?.length === 0" class="alert alert-info">
+        Your cart is empty. <a routerLink="/">Go shopping!</a>
+    </div>
+
+    <div *ngIf="(items$ | async)?.length as count">
+        <table class="table table-hover" *ngIf="count > 0">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of items$ | async">
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.product.price | currency:'EUR' }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.product.price * item.quantity | currency:'EUR' }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" (click)="removeItem(item.product.id)">
+                            <i class="bi bi-trash"></i> Remove
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-end fw-bold">Grand Total:</td>
+                    <td class="fw-bold">{{ cartService.getTotal() | currency:'EUR' }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="d-flex justify-content-end" *ngIf="count > 0">
+            <button class="btn btn-success btn-lg" (click)="checkout()">
+                Proceed to Checkout <i class="bi bi-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
